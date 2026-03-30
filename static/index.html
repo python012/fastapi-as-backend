@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI 学习示例</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部 */
+        header {
+            background: linear-gradient(135deg, #009688, #00796b);
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            text-align: center;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* 导航链接 */
+        .nav-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.2);
+            transition: background 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #00796b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #009688;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #009688;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #00796b;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .btn-secondary {
+            background: #757575;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #616161;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* 数据表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .data-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .data-table tr:hover {
+            background: #fafafa;
+        }
+
+        /* 状态标签 */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* 消息提示 */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+
+        /* 网格布局 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #757575;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header>
+        <div class="container">
+            <h1>🚀 FastAPI 学习示例</h1>
+            <p>使用纯 HTML + JavaScript 与 FastAPI 后端交互</p>
+            <div class="nav-links">
+                <a href="/redoc" target="_blank">📄 API 文档</a>
+                <a href="#" onclick="checkHealth()">💚 健康检查</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 健康状态显示区域 -->
+        <div id="health-status"></div>
+
+        <div class="grid-2">
+            <!-- 用户管理卡片 -->
+            <div class="card">
+                <h2>👤 用户管理</h2>
+                
+                <!-- 创建用户表单 -->
+                <form id="user-form">
+                    <div class="form-group">
+                        <label for="username">用户名 *</label>
+                        <input type="text" id="username" name="username" required 
+                               minlength="3" maxlength="50" placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱 *</label>
+                        <input type="email" id="email" name="email" required 
+                               placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="full_name">全名</label>
+                        <input type="text" id="full_name" name="full_name" 
+                               maxlength="100" placeholder="可选">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码 *</label>
+                        <input type="password" id="password" name="password" 
+                               required minlength="6" placeholder="至少 6 位">
+                    </div>
+                    <button type="submit" class="btn btn-primary">创建用户</button>
+                </form>
+
+                <!-- 用户列表 -->
+                <div style="margin-top: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="margin: 0;">用户列表</h3>
+                        <button onclick="loadUsers()" class="btn btn-secondary btn-sm">刷新</button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>用户名</th>
+                                <th>邮箱</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <!-- 动态加载用户数据 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 物品管理卡片 -->
+            <div class="card">
+                <h2>📦 物品管理</h2>
+                
+                <!-- 创建物品表单 -->
+                <form id="item-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-name">名称 *</label>
+                            <input type="text" id="item-name" name="name" required 
+                                   maxlength="100" placeholder="物品名称">
+                        </div>
+                        <div class="form-group">
+                            <label for="item-price">价格 *</label>
+                            <input type="number" id="item-price" name="price" required 
+                                   step="0.01" min="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-description">描述</label>
+                        <textarea id="item-description" name="description" rows="2" 
+                                  placeholder="可选描述"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="owner-id">物主 ID *</label>
+                        <input type="number" id="owner-id" name="owner_id" required 
+                               min="1" placeholder="关联的用户 ID">
+                    </div>
+                    <button type="submit" class="btn btn-primary">创建物品</button>
+                </form>
+
+                <!-- 物品列表 -->
+                <div style="margin-top: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="margin: 0;">物品列表</h3>
+                        <div>
+                            <input type="text" id="item-search" placeholder="搜索..." 
+                                   style="padding: 6px 12px; border: 2px solid #e0e0e0; border-radius: 4px;">
+                            <button onclick="loadItems()" class="btn btn-secondary btn-sm">刷新</button>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>名称</th>
+                                <th>价格</th>
+                                <th>物主 ID</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="item-table-body">
+                            <!-- 动态加载物品数据 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>FastAPI 学习示例项目 | 访问 <a href="/redoc" target="_blank">/redoc</a> 查看 API 文档</p>
+    </footer>
+
+    <!-- JavaScript 逻辑 -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
