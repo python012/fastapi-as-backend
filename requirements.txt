@@ -22,3 +22,6 @@ python-multipart==0.0.6
 PyJWT==2.8.0
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
+
+# Vercel 部署适配（Serverless 运行时必需）
+mangum==0.17.0

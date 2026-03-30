@@ -268,8 +268,8 @@
     <!-- 头部区域 -->
     <header>
         <div class="container">
-            <h1>🚀 FastAPI 学习示例</h1>
-            <p>使用纯 HTML + JavaScript 与 FastAPI 后端交互</p>
+            <h1>📚 FastAPI 教学项目</h1>
+            <p>一个专为 Python 开发者设计的 FastAPI 学习示例</p>
             <div class="nav-links">
                 <a href="/redoc" target="_blank">📄 API 文档</a>
                 <a href="#" onclick="checkHealth()">💚 健康检查</a>
@@ -278,6 +278,28 @@
     </header>
 
     <div class="container">
+        <!-- 项目说明卡片 -->
+        <div class="card" style="background: linear-gradient(135deg, #e0f2f1, #b2dfdb);">
+            <h2 style="color: #00796b; border-bottom: none;">📖 关于本项目</h2>
+            <p style="margin-bottom: 15px;">
+                这是一个 <strong>FastAPI 教学项目</strong>，专为有 Python 基础的开发者设计，帮助你快速掌握现代 Python Web 后端开发。
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                <div style="background: white; padding: 15px; border-radius: 8px;">
+                    <strong>🎯 适合人群</strong>
+                    <p style="font-size: 14px; margin-top: 8px;">有 Python 基础，想学习 FastAPI 框架</p>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 8px;">
+                    <strong>📚 核心内容</strong>
+                    <p style="font-size: 14px; margin-top: 8px;">RESTful API、JWT 认证、数据验证</p>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 8px;">
+                    <strong>🚀 快速开始</strong>
+                    <p style="font-size: 14px; margin-top: 8px;">查看 <a href="/redoc" target="_blank">API 文档</a> 了解所有端点</p>
+                </div>
+            </div>
+        </div>
+
         <!-- 健康状态显示区域 -->
         <div id="health-status"></div>
 
@@ -396,7 +418,8 @@
 
     <!-- 页脚 -->
     <footer>
-        <p>FastAPI 学习示例项目 | 访问 <a href="/redoc" target="_blank">/redoc</a> 查看 API 文档</p>
+        <p>📚 FastAPI 教学项目 | 访问 <a href="/redoc" target="_blank">/redoc</a> 查看 API 文档</p>
+        <p style="margin-top: 10px; font-size: 14px;">部署在 Vercel | 学习用途，数据存储在内存中（重启后清空）</p>
     </footer>
 
     <!-- JavaScript 逻辑 -->
